@@ -36,7 +36,7 @@ export const site = {
     /* A cidade ainda precisa ser confirmada.
        Enquanto estiver `false`, a cidade NÃO aparece no site, no título
        nem no SEO. Depois de confirmar, troque para `true`. */
-    cidadeConfirmada: false,
+    cidadeConfirmada: true,
     /* Opcional: cole aqui o link "Compartilhar" do Google Maps para abrir
        o ponto exato. Se ficar vazio, o site pesquisa o endereço acima. */
     linkMapa: '',
