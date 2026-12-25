@@ -1,0 +1,220 @@
+/* ---------------------------------------------------------------- Cabeçalho */
+.cabecalho {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-h);
+  transition:
+    background-color 0.4s,
+    box-shadow 0.4s,
+    backdrop-filter 0.4s;
+}
+.cabecalho-solido {
+  background: rgb(248 243 238 / 0.88);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 rgb(123 38 59 / 0.08);
+}
+.cabecalho-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.cabecalho-logo {
+  text-decoration: none;
+  margin-right: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Logotipo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--marsala);
+}
+.logo-icone {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--rosa-antigo);
+  color: var(--marsala);
+  flex: none;
+}
+.logo-icone svg {
+  width: 22px;
+  height: 22px;
+}
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+.logo-texto small {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rosa-antigo);
+  margin-top: 0.3rem;
+}
+.logo-claro {
+  color: var(--branco);
+}
+.logo-claro .logo-icone {
+  color: var(--branco);
+  border-color: rgb(255 255 255 / 0.5);
+}
+.logo-claro .logo-texto small {
+  color: var(--rosa-claro);
+}
+
+/* Navegação */
+.nav ul {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  padding: 0;
+}
+.nav a:not(.btn) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 450;
+  text-decoration: none;
+  color: var(--grafite);
+  transition: color 0.25s;
+}
+.nav a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 8px;
+  border-top: 1.5px dashed var(--rosa-antigo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.nav a:not(.btn):hover,
+.nav a.ativo {
+  color: var(--marsala);
+}
+.nav a:not(.btn):hover::after,
+.nav a.ativo::after {
+  transform: scaleX(1);
+}
+.nav-cta-movel,
+.menu-botao {
+  display: none;
+}
+
+/* ------------------------------------------------------------ Celular */
+@media (max-width: 900px) {
+  :root {
+    --header-h: 68px;
+  }
+  .logo-texto {
+    font-size: 1.12rem;
+  }
+  .logo-icone {
+    width: 38px;
+    height: 38px;
+  }
+  .cabecalho-cta {
+    display: none;
+  }
+  .menu-botao {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: var(--marsala);
+    position: relative;
+    z-index: 2;
+    transition: background-color 0.25s;
+  }
+  .menu-botao:hover {
+    background: rgb(123 38 59 / 0.07);
+  }
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: calc(var(--header-h) + 1rem) var(--pad) 3rem;
+    background: var(--bege);
+    background-image: radial-gradient(circle at 85% 15%, var(--rosa-claro), transparent 55%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s var(--ease),
+      visibility 0.35s;
+  }
+  .menu-aberto .nav {
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  .nav li {
+    border-bottom: 1.5px dashed rgb(217 138 158 / 0.45);
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+    transition-delay: calc(var(--i) * 55ms + 80ms);
+  }
+  .menu-aberto .nav li {
+    opacity: 1;
+    transform: none;
+  }
+  .nav a:not(.btn) {
+    width: 100%;
+    min-height: 64px;
+    padding: 0;
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--marsala);
+  }
+  .nav a:not(.btn)::after {
+    display: none;
+  }
+  .nav a.ativo {
+    font-style: italic;
+    color: var(--rosa-antigo);
+  }
+  .nav-cta-movel {
+    display: inline-flex;
+    align-self: stretch;
+  }
+}
+
+/* backdrop-filter cria um "bloco de contenção" para elementos fixos:
+   ao abrir o menu, removemos para o painel ocupar a tela inteira. */
+.cabecalho.menu-aberto {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

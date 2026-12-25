@@ -1,0 +1,48 @@
+/* -------------------------------------------------------------- Depoimentos */
+.depoimentos {
+  background: var(--branco);
+}
+.depoimentos-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+.depoimento {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: var(--raio);
+  background: var(--bege);
+  border: 1.5px dashed rgb(217 138 158 / 0.5);
+}
+.depoimento-aspas {
+  font-family: var(--serif);
+  font-size: 4.5rem;
+  line-height: 0.6;
+  color: var(--rosa-antigo);
+  height: 2rem;
+}
+.depoimento blockquote {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--grafite);
+}
+.depoimento figcaption {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.92rem;
+}
+.depoimento figcaption strong {
+  font-weight: 500;
+  color: var(--marsala);
+}
+.depoimento figcaption span {
+  color: var(--grafite-suave);
+}

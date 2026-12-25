@@ -1,0 +1,143 @@
+/* ---------------------------------------------------------------- Serviços */
+.servicos {
+  background: var(--branco);
+}
+.servicos-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.servico {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.75rem, 3vw, 2.4rem);
+  border-radius: var(--raio);
+  background: var(--bege);
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    opacity 0.9s var(--ease);
+}
+/* pesponto interno que aparece no hover */
+.servico::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1.5px dashed var(--rosa-antigo);
+  border-radius: calc(var(--raio) - 8px);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.servico:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-media);
+}
+.servico:hover::after {
+  opacity: 0.6;
+}
+.servico-icone {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: var(--rosa-claro);
+  color: var(--marsala);
+}
+.servico-icone svg {
+  width: 28px;
+  height: 28px;
+}
+.servico h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.7rem;
+}
+.servico p {
+  color: var(--grafite-suave);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+.servico a {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cartão em destaque: vestidos infantis */
+.servico-destaque {
+  grid-column: 1 / -1;
+  min-height: 320px;
+  padding-right: min(44%, 420px);
+  background:
+    radial-gradient(circle at 82% 50%, rgb(217 138 158 / 0.45), transparent 45%),
+    var(--marsala);
+  color: var(--rosa-claro);
+  overflow: hidden;
+  justify-content: center;
+}
+.servico-destaque::after {
+  border-color: rgb(252 232 236 / 0.45);
+  opacity: 1;
+}
+.servico-destaque h3 {
+  color: var(--branco);
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+}
+.servico-destaque p {
+  color: rgb(252 232 236 / 0.85);
+  flex: none;
+  max-width: 30rem;
+}
+.servico-destaque .servico-icone {
+  background: rgb(255 255 255 / 0.12);
+  color: var(--branco);
+}
+.servico-foto {
+  position: absolute;
+  right: clamp(1rem, 6%, 4rem);
+  bottom: -8%;
+  height: 112%;
+  width: auto;
+  max-width: 40%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgb(0 0 0 / 0.3));
+  transition: transform 0.8s var(--ease);
+}
+.servico-destaque:hover .servico-foto {
+  transform: rotate(-2deg) translateY(-6px);
+}
+
+@media (max-width: 900px) {
+  .servicos-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* evita um cartão "sobrando" sozinho antes do destaque */
+  .servico:not(.servico-destaque):nth-child(odd):nth-last-child(2) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 620px) {
+  .servicos-grid {
+    grid-template-columns: 1fr;
+  }
+  .servico-destaque {
+    padding-right: clamp(1.75rem, 3vw, 2.4rem);
+    padding-bottom: 15rem;
+  }
+  .servico-foto {
+    height: 15rem;
+    max-width: 70%;
+    bottom: -1.5rem;
+    right: 50%;
+    transform: translateX(50%);
+  }
+  .servico-destaque:hover .servico-foto {
+    transform: translateX(50%) translateY(-6px);
+  }
+}

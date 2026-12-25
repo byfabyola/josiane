@@ -1,0 +1,3 @@
+Coloque aqui as fotos originais (do celular mesmo) dos trabalhos novos.
+Depois rode no terminal:  npm run fotos
+As versões otimizadas são criadas em public/portfolio/.

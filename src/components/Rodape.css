@@ -1,0 +1,145 @@
+/* ------------------------------------------------------------------- Rodapé */
+.rodape {
+  background: var(--marsala-escuro);
+  background-image: radial-gradient(ellipse 60% 80% at 100% 0%, rgb(217 138 158 / 0.18), transparent 70%);
+  color: rgb(252 232 236 / 0.8);
+  padding-top: clamp(3.5rem, 8vw, 5.5rem);
+  font-size: 0.97rem;
+}
+.rodape-topo {
+  display: grid;
+  grid-template-columns: 1.6fr 0.8fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+.rodape-marca p {
+  margin-top: 1.25rem;
+  max-width: 22rem;
+}
+.rodape-slogan {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--rosa-claro);
+}
+.rodape h2 {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rosa-antigo);
+  margin-bottom: 1rem;
+}
+.rodape ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+.rodape ul a,
+.rodape-mapa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.rodape ul a:hover,
+.rodape-mapa:hover,
+.rodape-link:hover {
+  color: var(--branco);
+  text-decoration: underline dashed 1px;
+  text-underline-offset: 4px;
+}
+.rodape address {
+  font-style: normal;
+}
+.rodape-mapa {
+  margin-top: 0.4rem;
+  color: var(--rosa-claro);
+}
+.rodape-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.5rem 6rem;
+  border-top: 1.5px dashed rgb(252 232 236 / 0.25);
+  font-size: 0.87rem;
+}
+.rodape-link {
+  min-height: 44px;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Política de privacidade */
+.privacidade {
+  width: min(92vw, 620px);
+  max-height: 85dvh;
+  margin: auto;
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--bege);
+  color: var(--grafite);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.5);
+}
+.privacidade::backdrop {
+  background: rgb(43 20 28 / 0.6);
+  backdrop-filter: blur(4px);
+}
+.privacidade[open] {
+  animation: lb-foto 0.35s var(--ease);
+}
+.privacidade h2 {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--marsala);
+  margin-bottom: 1rem;
+  padding-right: 2.5rem;
+}
+.privacidade p + p {
+  margin-top: 0.9rem;
+}
+.privacidade-fechar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+.privacidade-fechar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--marsala);
+}
+.privacidade-fechar button:hover {
+  background: var(--rosa-claro);
+}
+
+@media (max-width: 900px) {
+  .rodape-topo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rodape-marca {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .rodape-topo {
+    grid-template-columns: 1fr;
+  }
+  .rodape-base {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
