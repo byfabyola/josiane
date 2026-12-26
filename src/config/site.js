@@ -28,7 +28,7 @@ export const site = {
 
   /* ------------------------------------------------------------- Endereço */
   endereco: {
-    rua: 'Rua Thomires Celestine de Souza, 886',
+    rua: 'Rua Tomires Celestino de Souza, 886',
     bairro: 'Bela Vista',
     cidade: 'Virgem da Lapa',
     estado: 'MG',
