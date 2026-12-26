@@ -32,14 +32,17 @@ export const site = {
     bairro: 'Bela Vista',
     cidade: 'Virgem da Lapa',
     estado: 'MG',
-    cep: '',
+    cep: '39630-000',
     /* A cidade ainda precisa ser confirmada.
        Enquanto estiver `false`, a cidade NÃO aparece no site, no título
        nem no SEO. Depois de confirmar, troque para `true`. */
     cidadeConfirmada: true,
     /* Opcional: cole aqui o link "Compartilhar" do Google Maps para abrir
        o ponto exato. Se ficar vazio, o site pesquisa o endereço acima. */
-    linkMapa: '',
+    linkMapa: 'https://www.google.com/maps/search/?api=1&query=-16.8076717,-42.3348136',
+    /* Coordenadas exatas da casa (do pin no Google Maps). Usadas no SEO local. */
+    latitude: -16.8076717,
+    longitude: -42.3348136,
   },
 
   /* ------------------------------------------------------------- Horários */

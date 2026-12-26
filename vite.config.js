@@ -31,6 +31,8 @@ function seoDoAtelie() {
       ...(e.cep && { postalCode: e.cep }),
       addressCountry: 'BR',
     },
+    ...(e.latitude && e.longitude && { geo: { '@type': 'GeoCoordinates', latitude: e.latitude, longitude: e.longitude } }),
+    ...(e.linkMapa && { hasMap: e.linkMapa }),
     ...(cidade && { areaServed: `${cidade} – ${e.estado}` }),
     makesOffer: site.servicos.map((s) => ({
       '@type': 'Offer',
@@ -64,6 +66,7 @@ function seoDoAtelie() {
     `<meta name="twitter:card" content="summary_large_image" />`,
     cidade && `<meta name="geo.region" content="BR-${e.estado}" />`,
     cidade && `<meta name="geo.placename" content="${esc(cidade)}" />`,
+    e.latitude && `<meta name="geo.position" content="${e.latitude};${e.longitude}" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
   ].filter(Boolean).join('\n    ')
 
